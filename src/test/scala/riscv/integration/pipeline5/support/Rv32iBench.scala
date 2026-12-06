@@ -2,14 +2,14 @@ package riscv.integration.support
 
 import chiseltest._
 import org.scalatest.flatspec.AnyFlatSpec
-import riscv.core.pipeline.pipeline3.Pipeline3
+import riscv.core.pipeline.pipeline5.Pipeline5
 import scala.collection.mutable.ArrayBuffer
 
 /** Binding point for the core under test; keep this module's public interface
   * stable.
   */
 class Rv32iBlackBox(program: Seq[Long], words: Int = 64)
-    extends Pipeline3(initialProgram = program, memoryWords = words)
+    extends Pipeline5(initialProgram = program, memoryWords = words)
 
 /** Codifica instruções RV32I para montar programas pequenos nos testes. */
 object Rv32iCode {
