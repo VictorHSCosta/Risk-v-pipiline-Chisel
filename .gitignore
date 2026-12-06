@@ -30,3 +30,5 @@ test_run_dir*/
 *.log
 *.tmp
 *.bak
+
+/temp
