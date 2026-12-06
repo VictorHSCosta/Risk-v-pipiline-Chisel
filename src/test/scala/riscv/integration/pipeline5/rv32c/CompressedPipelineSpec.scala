@@ -4,7 +4,7 @@ import chiseltest._
 import org.scalatest.flatspec.AnyFlatSpec
 import scala.collection.mutable.ArrayBuffer
 import riscv.integration.support.Rv32iCode
-import riscv.core.pipeline.pipeline3.Pipeline3
+import riscv.core.pipeline.pipeline5.Pipeline5
 
 class CompressedPipelineSpec extends AnyFlatSpec with ChiselScalatestTester {
   import Rv32iCode._
@@ -25,7 +25,7 @@ class CompressedPipelineSpec extends AnyFlatSpec with ChiselScalatestTester {
       .toSeq
   }
 
-  behavior of "Pipeline3 com RVC"
+  behavior of "Pipeline5 com RVC"
 
   it should "executar instrucoes misturadas sem repetir a instrucao anterior nas bolhas" in {
     val program = pack(
@@ -35,7 +35,7 @@ class CompressedPipelineSpec extends AnyFlatSpec with ChiselScalatestTester {
       (0x0185L, 2), // c.addi x3, 1
       (j(0, 0), 4)
     )
-    test(new Pipeline3(initialProgram = program, memoryWords = 32)) { dut =>
+    test(new Pipeline5(initialProgram = program, memoryWords = 32)) { dut =>
       val writes = ArrayBuffer.empty[(Int, BigInt)]
       for (_ <- 0 until 20) {
         if (
@@ -70,7 +70,7 @@ class CompressedPipelineSpec extends AnyFlatSpec with ChiselScalatestTester {
       (0x4329L, 2), // PC 14: c.li x6, 10
       (j(0, 0), 4)
     )
-    test(new Pipeline3(initialProgram = program, memoryWords = 32)) { dut =>
+    test(new Pipeline5(initialProgram = program, memoryWords = 32)) { dut =>
       val writes = ArrayBuffer.empty[(Int, BigInt)]
       for (_ <- 0 until 24) {
         if (
@@ -105,7 +105,7 @@ class CompressedPipelineSpec extends AnyFlatSpec with ChiselScalatestTester {
       (addi(4, 3, 2), 4),
       (j(0, 0), 4)
     )
-    test(new Pipeline3(initialProgram = program, memoryWords = 32)) { dut =>
+    test(new Pipeline5(initialProgram = program, memoryWords = 32)) { dut =>
       val results = ArrayBuffer.empty[BigInt]
       var stalls = 0
       for (_ <- 0 until 24) {

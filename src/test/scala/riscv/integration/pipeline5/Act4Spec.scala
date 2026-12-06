@@ -67,6 +67,7 @@ class Act4Spec extends AnyFlatSpec with ChiselScalatestTester {
         }
         val limit = sys.env.getOrElse("PIPELINE5_ACT4_CYCLES", "1000000").toInt
         test(new Pipeline5(resetPc = entry, externalMemory = true)) { dut =>
+          dut.clock.setTimeout(limit)
           val fetch = dut.io.instructionMemory.get
           val data = dut.io.dataMemory.get
           var result = 0L
